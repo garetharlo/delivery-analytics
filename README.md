@@ -14,7 +14,7 @@ Two datasets, one question, answered in numbers: effort per contact driver, the 
 
 - Top 10 categories = **69% of volume but 79% of elapsed effort**
 - **32% of tickets** close in under an hour but hold **~0% of the hours**; **35%** run ≥72 h and hold **96%**
-- **49% of incidents** are reassigned; they contain **73% of all elapsed hours** (median 79.9 h vs 0.7 h)
+- **49% of incidents** are reassigned; they contain **73% of all elapsed hours** (median 79.9 h vs 0.7 h) — and the gap holds inside identical `(category, priority)` pairs (**29 of 30 pairs slower**, weighted median 118.4 h vs 11.7 h; each extra hop adds time and drops SLA)
 - **99% of contacts are phone**, 0.7% self-service
 - **62% of resolved incidents met SLA** — but only **9% of Critical** and **1% of High**; 46% when reassigned vs 77% when not
 
@@ -54,6 +54,7 @@ pip install -r requirements.txt
 curl -L -o uci498.zip "https://archive.ics.uci.edu/static/public/498/incident+management+process+enriched+event+log.zip"
 python scripts/01_build_incidents.py
 python scripts/02_economics.py
+python scripts/02b_reassignment_check.py
 
 # phase 2
 curl -L -o tickets.parquet "https://huggingface.co/datasets/s2pidape/support-ticket-dataset/resolve/refs%2Fconvert%2Fparquet/humans_only/train/0000.parquet"
@@ -71,6 +72,8 @@ data/incidents.csv                 # one row per incident (24,918)
 data/effort_by_category.csv        # phase 1: volume, cycle time, effort share, SLA
 data/effort_by_subcategory.csv
 data/effort_by_group.csv
+data/reassignment_matched.csv      # phase 1b: matched (category, priority) reassignment check
+data/reassignment_check_metrics.json
 data/intents_economics.csv         # phase 2: per-intent volume, effort, SLA, feasibility
 data/effort_by_intent_family.csv
 data/phase2_metrics.json           # validation + savings scenarios, machine-readable
@@ -79,6 +82,7 @@ data/phase2b_metrics.json
 charts/pareto_effort_by_category.png
 charts/pareto_curve.png
 charts/sla_by_category.png
+charts/reassignment_matched.png    # matched reassignment check + dose-response by hops
 charts/intents_pareto.png          # top intents coloured by feasibility
 charts/feasibility_split.png
 charts/phase2b_methods.png         # TF-IDF vs embeddings under degraded text
@@ -94,7 +98,7 @@ charts/phase2b_methods.png         # TF-IDF vs embeddings under degraded text
 
 ## Related project
 
-- **[DeskScribe](https://github.com/garetharlo/deskscribe)** — turns monthly service desk exports into formatted Word and PDF service reviews in English or German.
+- **[DeskScribe](https://github.com/garetharlo/deskscribe)** — a monthly reporting tool that turns client ticket exports into formatted Word and PDF service reviews; its "Where the hours go" and reassignment sections apply the method from this study.
 
 ## Licence
 

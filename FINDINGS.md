@@ -30,6 +30,18 @@ Two almost disjoint services are running: a fast lane (cheap, quick, candidate f
 
 Reassignments are not a hygiene metric — they are where the time lives. The four biggest-effort categories are also among the most-reassigned (44–88%).
 
+### Matched check: does category or priority explain the gap?
+
+Comparing reassigned vs never-reassigned incidents **within the exact same `(category, priority)` pair** (`scripts/02b_reassignment_check.py`, 30 matched pairs covering 94.5% of resolved tickets, ≥20 per side):
+
+- Reassigned incidents are slower in **29 of 30 pairs** (weighted median **118.4 h vs 11.7 h**, a +106.7 h gap) and meet SLA **30.0 percentage points less often** (46.3% vs 76.4%, lower in 24 of 30 pairs).
+- Tightening the match to **`(category, subcategory, priority)`** (83 pairs, 84.3% of tickets, ≥15 per side) gives the same result: slower in **74 of 83 pairs** (weighted median **121.6 h vs 19.3 h**, SLA drop **30.9 percentage points**).
+- **Dose-response by hand-off count:** 0 reassignments = **0.7 h** median / **77% SLA**; 1 = **42.1 h** / **57%**; 2 = **103.0 h** / **40%**; 3+ = **191.8 h** / **25%** (12.2% of tickets, **29.4% of all elapsed effort**).
+
+![Matched reassignment check](charts/reassignment_matched.png)
+
+Category, subcategory and priority mix do **not** explain the reassignment gap. Unobserved ticket difficulty within a subcategory could still account for part of it, so a controlled routing pilot remains the final proof — but the matched check rules out the simplest objection.
+
 ## 4. The channel mix is structural, not incremental
 
 Contact type across resolved incidents: **Phone 99.1%**, Self-service 0.7%, Email 0.3%, Direct 0.02%.
@@ -66,6 +78,6 @@ The SLA picture lines up with the effort picture: the reassigned, long-running t
 
 ## What would have to be true
 
-- Reassignment is a *cause* of elapsed time, not a symptom of it — test by comparing incidents with identical category/priority that were and were not reassigned
+- Reassignment is a *cause* of elapsed time, not unobserved difficulty within the same subcategory — the matched `(category, subcategory, priority)` check above rules out category/priority mix, leaving a controlled first-time-right routing pilot as the decisive test
 - The sub-1-hour categories are genuinely self-serviceable, not quick *because* a human is involved — test by sampling and by running a deflection pilot with a control group
 - Savings estimates should be presented as ranges across 40/60/80% scenarios, never as a single figure

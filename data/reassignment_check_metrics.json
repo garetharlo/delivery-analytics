@@ -1,0 +1,62 @@
+{
+  "resolved_incidents": 23362,
+  "category_priority_strata": {
+    "min_per_side": 20,
+    "matched_strata": 30,
+    "covered_tickets": 22075,
+    "covered_share_pct": 94.5,
+    "strata_reassigned_slower": 29,
+    "strata_sla_lower_when_reassigned": 24,
+    "weighted_median_h_not_reassigned": 11.69,
+    "weighted_median_h_reassigned": 118.42,
+    "weighted_median_diff_h": 106.74,
+    "weighted_sla_not_reassigned_pct": 76.4,
+    "weighted_sla_reassigned_pct": 46.3,
+    "weighted_sla_drop_pp": 30.0
+  },
+  "subcategory_priority_strata": {
+    "min_per_side": 15,
+    "matched_strata": 83,
+    "covered_tickets": 19701,
+    "covered_share_pct": 84.3,
+    "strata_reassigned_slower": 74,
+    "strata_sla_lower_when_reassigned": 70,
+    "weighted_median_h_not_reassigned": 19.29,
+    "weighted_median_h_reassigned": 121.59,
+    "weighted_sla_drop_pp": 30.9
+  },
+  "dose_response": [
+    {
+      "reassignments": "0",
+      "tickets": 12003,
+      "share_of_tickets_pct": 51.4,
+      "share_of_effort_pct": 27.4,
+      "median_h": 0.68,
+      "sla_met_pct": 77.1
+    },
+    {
+      "reassignments": "1",
+      "tickets": 6228,
+      "share_of_tickets_pct": 26.7,
+      "share_of_effort_pct": 25.9,
+      "median_h": 42.05,
+      "sla_met_pct": 57.1
+    },
+    {
+      "reassignments": "2",
+      "tickets": 2283,
+      "share_of_tickets_pct": 9.8,
+      "share_of_effort_pct": 17.3,
+      "median_h": 102.97,
+      "sla_met_pct": 39.9
+    },
+    {
+      "reassignments": "3+",
+      "tickets": 2848,
+      "share_of_tickets_pct": 12.2,
+      "share_of_effort_pct": 29.4,
+      "median_h": 191.83,
+      "sla_met_pct": 25.0
+    }
+  ]
+}

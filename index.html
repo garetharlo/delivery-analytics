@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery Analytics — Where Service Desk Hours Actually Go</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6577;
+      --border: #e3e7ee;
+      --accent: #b83227;
+      --accent-soft: #fdf2f1;
+      --green: #1f7a4c;
+      --amber: #b4690e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .kpi .num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .kpi .num.green { color: var(--green); }
+    .kpi .num.amber { color: var(--amber); }
+    .kpi .label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+    .section-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 18px;
+    }
+    li { margin-bottom: 8px; }
+    figure {
+      margin: 20px 0 8px;
+      padding: 14px;
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 700;
+      color: var(--muted);
+      background: #f5f7fa;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 16px;
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Public ITSM Study &middot; Delivery Analytics</div>
+      <h1>Where do service desk hours actually go &mdash; and how much can be removed?</h1>
+      <p class="subtitle">
+        Two public datasets, one operational question, answered in numbers: effort per contact driver,
+        the real cost of ticket reassignment, and which intents are genuinely worth automating.
+      </p>
+      <div class="nav-links">
+        <a href="https://github.com/garetharlo/delivery-analytics">View on GitHub</a>
+        <a href="https://github.com/garetharlo/delivery-analytics/blob/main/FINDINGS.md">Phase 1 Findings</a>
+        <a href="https://github.com/garetharlo/delivery-analytics/blob/main/FINDINGS-PHASE2.md">Phase 2 Findings</a>
+        <a href="https://github.com/garetharlo/delivery-analytics/blob/main/FINDINGS-PHASE2B.md">Phase 2b Method Check</a>
+        <a href="https://github.com/garetharlo/deskscribe">Related Tool: DeskScribe</a>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="num">79%</div>
+        <div class="label">of elapsed hours sit in the top 10 categories (69% of volume)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">73%</div>
+        <div class="label">of all hours sit in reassigned tickets (median 79.9 h vs 0.7 h)</div>
+      </div>
+      <div class="kpi">
+        <div class="num amber">65.6%</div>
+        <div class="label">of ticket effort is agent-assisted, not fully automatable</div>
+      </div>
+      <div class="kpi">
+        <div class="num green">4&ndash;8%</div>
+        <div class="label">of total hours removed by automating fast intents (31% of volume)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Phase 1: Effort economics on a real ITSM event log</h2>
+      <div class="section-meta">UCI ML Repository 498 &middot; 141,712 events / 24,918 incidents &middot; Real ServiceNow-style export (anonymised labels)</div>
+      <ul>
+        <li><strong>Volume dashboards hide the real cost:</strong> One category is 2.1% of tickets but 16% of elapsed effort (389 h median).</li>
+        <li><strong>Two disjoint services:</strong> 32% of tickets close in under 1 hour (~0% of total hours), while 35% run 72+ hours and hold 96% of all elapsed time.</li>
+        <li><strong>SLA breaks in the tail:</strong> 62% met SLA overall, but only 9% of Critical and 1% of High; 46% when reassigned vs 77% when never reassigned.</li>
+      </ul>
+      <figure>
+        <img src="charts/pareto_effort_by_category.png" alt="Top 12 categories by share of total elapsed effort">
+        <figcaption>Elapsed effort concentrates much more sharply than ticket count.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Phase 1b: Matched reassignment check</h2>
+      <div class="section-meta">Same (category, priority) comparison &middot; 30 matched pairs covering 94.5% of resolved incidents</div>
+      <p>
+        Does reassignment actually add delay, or are reassigned tickets simply harder categories? Comparing reassigned vs never-reassigned tickets inside the <strong>exact same category and priority</strong> shows the gap holds almost everywhere:
+      </p>
+      <ul>
+        <li><strong>29 of 30 matched pairs</strong> are slower when reassigned (weighted median <strong>118.4 h vs 11.7 h</strong>) and SLA attainment drops <strong>30.0 percentage points</strong> (46.3% vs 76.4%).</li>
+        <li>Tightening to <strong>(category, subcategory, priority)</strong> (83 pairs, 84.3% of tickets) gives the same answer: slower in <strong>74 of 83 pairs</strong> (121.6 h vs 19.3 h).</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Reassignments</th>
+            <th>Share of tickets</th>
+            <th>Share of effort</th>
+            <th>Median elapsed</th>
+            <th>SLA met</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0 (first-time right)</td><td>51.4%</td><td>27.4%</td><td>0.7 h</td><td>77.1%</td></tr>
+          <tr><td>1 hop</td><td>26.7%</td><td>25.9%</td><td>42.1 h</td><td>57.1%</td></tr>
+          <tr><td>2 hops</td><td>9.8%</td><td>17.3%</td><td>103.0 h</td><td>39.9%</td></tr>
+          <tr><td>3+ hops</td><td>12.2%</td><td>29.4%</td><td>191.8 h</td><td>25.0%</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="charts/reassignment_matched.png" alt="Matched reassignment check and dose-response by reassignment count">
+        <figcaption>Category and priority mix do not explain the reassignment gap; every extra hand-off increases elapsed time and drops SLA attainment.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Phase 2: Named intents &amp; automation feasibility</h2>
+      <div class="section-meta">250,599 English support tickets &middot; 100 issue types in 11 families &middot; Synthetic corpus</div>
+      <ul>
+        <li><strong>Policy work owns the hours:</strong> Security (17.7%) and refunds (15.7%) represent 33% of effort from 17% of volume &mdash; driven by GDPR requests, appeals and approvals, not technical faults.</li>
+        <li><strong>Automatable work is fast:</strong> 31% of tickets are genuinely automatable (password/MFA resets, invoice copies, plan changes), but they account for only <strong>9.6% of elapsed hours</strong>. Automating 40&ndash;80% of them removes <strong>4&ndash;8% of total hours</strong> while cutting queue volume sharply.</li>
+        <li><strong>The main prize is assisted work (65.6%):</strong> Agent-in-the-loop drafting, pre-filled evidence packs and cleaner approval workflows matter far more than full autonomy.</li>
+      </ul>
+      <figure>
+        <img src="charts/feasibility_split.png" alt="Automation feasibility split across automatable, assisted, and human-only effort">
+        <figcaption>Most elapsed effort sits in the agent-assisted band rather than full self-service automation.</figcaption>
+      </figure>
+      <div class="callout">
+        <strong>From study to monthly tool:</strong> This repository is a one-off public study. Its &ldquo;Where the hours go&rdquo; and reassignment method is applied directly in <a href="https://github.com/garetharlo/deskscribe">DeskScribe</a>, which turns monthly service desk exports into Word and PDF client service reviews.
+      </div>
+    </section>
+
+    <footer>
+      <div>Public data only &mdash; no employer or client data is used at any point.</div>
+      <div>Code: <a href="https://github.com/garetharlo/delivery-analytics/blob/main/LICENSE">MIT License</a></div>
+    </footer>
+  </div>
+</body>
+</html>
