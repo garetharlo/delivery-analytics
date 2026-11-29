@@ -29,11 +29,11 @@ Two datasets, one question, answered in numbers: effort per contact driver, the 
 
 ![Where automation could cut effort](charts/feasibility_split.png)
 
-**Phase 2b — method check** (20,000 of the same tickets)
+**Phase 2b / 2c — method check & multilingual tickets**
 
-- TF-IDF and sentence embeddings both recover the 100 issue types almost perfectly on full and terse text (NMI ≥ 0.99), so this corpus cannot rank them
-- With half the words dropped and the rest shuffled, TF-IDF holds up better (NMI 0.87 vs 0.72) — but that test is biased against the embedding model, so it does not show TF-IDF is better on real tickets
-- Clustering is not a GPU job: the whole comparison runs on a laptop CPU in a few minutes
+- On 20,000 templated English tickets, TF-IDF and sentence embeddings both hit NMI ≥ 0.99 — the corpus is too neat to rank them
+- On **6,000 varied English + German tickets** across 10 support queues (`Tobi-Bueck/customer-support-tickets`), **TF-IDF (86.8%) and English-only MiniLM (86.2%) split clusters by language**, while **multilingual MiniLM stays language-agnostic (52.1%)** and leads on mixed (39.8%) and zero-shot EN→DE routing (35.8%)
+- Unsupervised clustering NMI drops from 1.00 to 0.02–0.08 on overlapping real-world queues — confirming that cleaner queue definitions matter more than the model; the whole check runs on a laptop CPU in ~2 minutes
 
 ## Data
 
@@ -41,6 +41,7 @@ Two datasets, one question, answered in numbers: effort per contact driver, the 
 |---|---|---|
 | 1 | [UCI ML Repository 498](https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log) — real ITSM export, anonymised labels (CC BY 4.0) | 141,712 events / 24,918 incidents |
 | 2 | [s2pidape/support-ticket-dataset](https://huggingface.co/datasets/s2pidape/support-ticket-dataset) — synthetic, English slice | 250,599 tickets |
+| 2c | [Tobi-Bueck/customer-support-tickets](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets) — varied English + German support tickets (CC BY-NC 4.0) | 61,765 tickets (6,000 sampled) |
 
 No employer or client data is used, at any point, in any form.
 
@@ -60,9 +61,11 @@ python scripts/02b_reassignment_check.py
 curl -L -o tickets.parquet "https://huggingface.co/datasets/s2pidape/support-ticket-dataset/resolve/refs%2Fconvert%2Fparquet/humans_only/train/0000.parquet"
 python scripts/03_intents.py
 
-# phase 2b (uses tickets.parquet from phase 2; downloads the MiniLM model on first run)
+# phase 2b & 2c (downloads the MiniLM models on first run)
 pip install sentence-transformers
 python scripts/03b_embeddings.py
+curl -L -o multilingual_tickets.parquet "https://huggingface.co/api/datasets/Tobi-Bueck/customer-support-tickets/parquet/default/train/0.parquet"
+python scripts/03c_multilingual.py
 ```
 
 ## Outputs
@@ -79,6 +82,8 @@ data/effort_by_intent_family.csv
 data/phase2_metrics.json           # validation + savings scenarios, machine-readable
 data/phase2b_method_comparison.csv # phase 2b: NMI / ARI / purity and timings per method and condition
 data/phase2b_metrics.json
+data/phase2c_multilingual.csv      # phase 2c: EN / DE / mixed clustering, language purity, routing
+data/phase2c_metrics.json
 charts/pareto_effort_by_category.png
 charts/pareto_curve.png
 charts/sla_by_category.png
@@ -86,6 +91,7 @@ charts/reassignment_matched.png    # matched reassignment check + dose-response 
 charts/intents_pareto.png          # top intents coloured by feasibility
 charts/feasibility_split.png
 charts/phase2b_methods.png         # TF-IDF vs embeddings under degraded text
+charts/phase2c_multilingual.png    # TF-IDF vs EN vs multilingual embeddings on mixed EN+DE tickets
 ```
 
 ## Method notes

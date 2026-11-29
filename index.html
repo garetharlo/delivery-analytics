@@ -271,6 +271,22 @@
         <img src="charts/feasibility_split.png" alt="Automation feasibility split across automatable, assisted, and human-only effort">
         <figcaption>Most elapsed effort sits in the agent-assisted band rather than full self-service automation.</figcaption>
       </figure>
+    </section>
+
+    <section>
+      <h2>Phase 2c: Varied English + German tickets</h2>
+      <div class="section-meta">Tobi-Bueck/customer-support-tickets &middot; 6,000 sampled bilingual tickets (3,000 EN + 3,000 DE) across 10 queues</div>
+      <p>
+        Testing TF-IDF, English-only embeddings, and multilingual embeddings on real-style, free-text bilingual tickets settles the method question from Phase 2b:
+      </p>
+      <ul>
+        <li><strong>Language split proven:</strong> On mixed EN + DE tickets, TF-IDF (<strong>86.8%</strong>) and English-only MiniLM (<strong>86.2%</strong>) group tickets by <em>language</em> instead of topic. Multilingual MiniLM stays nearly language-agnostic (<strong>52.1%</strong>, right beside the 50% ideal) and leads on both mixed (<strong>39.8%</strong>) and zero-shot EN&rarr;DE routing (<strong>35.8%</strong>).</li>
+        <li><strong>Taxonomy beats model choice:</strong> Across 10 overlapping org queues (Technical Support, IT Support, Product Support, Customer Service), unsupervised clustering drops from NMI 1.00 (synthetic) to 0.02&ndash;0.08 &mdash; confirming that cleaner queue definitions matter more than swapping text models.</li>
+      </ul>
+      <figure>
+        <img src="charts/phase2c_multilingual.png" alt="Phase 2c routing accuracy and cluster language purity across TF-IDF, MiniLM-EN, and MiniLM-Multilingual">
+        <figcaption>Multilingual embeddings keep English and German tickets together by topic; TF-IDF and English-only embeddings split them by language.</figcaption>
+      </figure>
       <div class="callout">
         <strong>From study to monthly tool:</strong> This repository is a one-off public study. Its &ldquo;Where the hours go&rdquo; and reassignment method is applied directly in <a href="https://github.com/garetharlo/deskscribe">DeskScribe</a>, which turns monthly service desk exports into Word and PDF client service reviews.
       </div>

@@ -38,3 +38,23 @@ Each evaluated under three text conditions: full cleaned text; **terse** (first 
 ## Compute
 
 The entire phase 2b runs on an ordinary CPU in three to six minutes (embeddings: 37 s for 20k texts on the two-thread machine it was first run on, about two minutes per condition on a laptop). **No Colab units were consumed, and none were needed** — which is the useful conclusion for the GPU-credits question: intent clustering is not a GPU workload. The credits are only justified by an actual training job.
+
+---
+
+## Follow-up (Phase 2c): varied English + German tickets
+
+To test the practical recommendation above on **varied, free-text bilingual tickets** (the DACH / Basel service-desk reality), `scripts/03c_multilingual.py` runs the same comparison on **6,000 tickets** (3,000 English + 3,000 German) across the **10 core support queues** from `Tobi-Bueck/customer-support-tickets` (61,765 tickets total), adding a multilingual sentence model (`paraphrase-multilingual-MiniLM-L12-v2`).
+
+| method | Mixed EN+DE clustering NMI | Cluster language purity (50% = language-agnostic) | Mixed EN+DE routing accuracy (5-fold CV) | Zero-shot routing (train EN → test DE) | Encode time (CPU) |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF + SVD(150) | 0.022 | **86.8%** (splits by language) | 35.8% | 29.9% | 3.2 s |
+| MiniLM-EN (`all-MiniLM-L6-v2`) | 0.021 | **86.2%** (splits by language) | 38.1% | 27.5% | 53.8 s |
+| **MiniLM-Multilingual** | **0.077** | **52.1%** (groups by topic) | **39.8%** | **35.8%** | 76.4 s |
+
+![Phase 2c: Varied English + German support tickets](charts/phase2c_multilingual.png)
+
+### What this settles
+
+1. **The multilingual prediction holds.** On mixed English + German tickets, both TF-IDF and English-only embeddings split clusters by language (86–87% language purity). Multilingual embeddings stay almost completely language-agnostic (**52.1%**, right beside the 50% ideal) and beat both on mixed and cross-lingual (train EN → test DE) routing.
+2. **Real-world queues are far messier than synthetic intents.** Unsupervised clustering NMI drops from **1.000** (phase 2's templated corpus) to **0.02–0.08** here, and even supervised routing sits at ~40% across 10 overlapping org queues (`Technical Support`, `IT Support`, `Product Support`, `Customer Service`). That confirms the core operational lesson: **fixing overlapping queue definitions matters far more than swapping the text model**, and blind auto-routing on noisy queues is not safe without human-in-the-loop review.
+3. **Still no GPU needed.** All three models encoded 6,000 bilingual tickets on a laptop CPU in ~2 minutes total.

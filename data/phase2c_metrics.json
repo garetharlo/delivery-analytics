@@ -1,0 +1,147 @@
+{
+  "dataset": "Tobi-Bueck/customer-support-tickets",
+  "queues": [
+    "Technical Support",
+    "Product Support",
+    "Customer Service",
+    "IT Support",
+    "Billing and Payments",
+    "Returns and Exchanges",
+    "Service Outages and Maintenance",
+    "Sales and Pre-Sales",
+    "Human Resources",
+    "General Inquiry"
+  ],
+  "sample_tickets": 6000,
+  "english_tickets": 3000,
+  "german_tickets": 3000,
+  "represent_seconds": {
+    "TF-IDF + SVD": 3.2,
+    "MiniLM-EN": 53.8,
+    "MiniLM-Multilingual": 76.4
+  },
+  "cross_lingual_en_to_de": {
+    "TF-IDF + SVD": {
+      "en_to_de_acc": 0.299,
+      "en_to_de_f1": 0.134
+    },
+    "MiniLM-EN": {
+      "en_to_de_acc": 0.275,
+      "en_to_de_f1": 0.144
+    },
+    "MiniLM-Multilingual": {
+      "en_to_de_acc": 0.358,
+      "en_to_de_f1": 0.23
+    }
+  },
+  "results": [
+    {
+      "method": "TF-IDF + SVD",
+      "slice": "english",
+      "tickets": 3000,
+      "represent_seconds": 3.2,
+      "cluster_nmi": 0.038,
+      "cluster_ari": 0.018,
+      "cluster_purity": 0.309,
+      "language_purity": null,
+      "routing_acc_5fold": 0.385,
+      "routing_f1_5fold": 0.261
+    },
+    {
+      "method": "TF-IDF + SVD",
+      "slice": "german",
+      "tickets": 3000,
+      "represent_seconds": 3.2,
+      "cluster_nmi": 0.026,
+      "cluster_ari": 0.015,
+      "cluster_purity": 0.317,
+      "language_purity": null,
+      "routing_acc_5fold": 0.341,
+      "routing_f1_5fold": 0.175
+    },
+    {
+      "method": "TF-IDF + SVD",
+      "slice": "mixed_en_de",
+      "tickets": 6000,
+      "represent_seconds": 3.2,
+      "cluster_nmi": 0.022,
+      "cluster_ari": 0.015,
+      "cluster_purity": 0.306,
+      "language_purity": 0.868,
+      "routing_acc_5fold": 0.358,
+      "routing_f1_5fold": 0.213
+    },
+    {
+      "method": "MiniLM-EN",
+      "slice": "english",
+      "tickets": 3000,
+      "represent_seconds": 53.8,
+      "cluster_nmi": 0.092,
+      "cluster_ari": 0.043,
+      "cluster_purity": 0.349,
+      "language_purity": null,
+      "routing_acc_5fold": 0.389,
+      "routing_f1_5fold": 0.256
+    },
+    {
+      "method": "MiniLM-EN",
+      "slice": "german",
+      "tickets": 3000,
+      "represent_seconds": 53.8,
+      "cluster_nmi": 0.018,
+      "cluster_ari": 0.007,
+      "cluster_purity": 0.302,
+      "language_purity": null,
+      "routing_acc_5fold": 0.354,
+      "routing_f1_5fold": 0.19
+    },
+    {
+      "method": "MiniLM-EN",
+      "slice": "mixed_en_de",
+      "tickets": 6000,
+      "represent_seconds": 53.8,
+      "cluster_nmi": 0.021,
+      "cluster_ari": 0.012,
+      "cluster_purity": 0.304,
+      "language_purity": 0.862,
+      "routing_acc_5fold": 0.381,
+      "routing_f1_5fold": 0.235
+    },
+    {
+      "method": "MiniLM-Multilingual",
+      "slice": "english",
+      "tickets": 3000,
+      "represent_seconds": 76.4,
+      "cluster_nmi": 0.087,
+      "cluster_ari": 0.038,
+      "cluster_purity": 0.345,
+      "language_purity": null,
+      "routing_acc_5fold": 0.402,
+      "routing_f1_5fold": 0.252
+    },
+    {
+      "method": "MiniLM-Multilingual",
+      "slice": "german",
+      "tickets": 3000,
+      "represent_seconds": 76.4,
+      "cluster_nmi": 0.073,
+      "cluster_ari": 0.042,
+      "cluster_purity": 0.348,
+      "language_purity": null,
+      "routing_acc_5fold": 0.376,
+      "routing_f1_5fold": 0.215
+    },
+    {
+      "method": "MiniLM-Multilingual",
+      "slice": "mixed_en_de",
+      "tickets": 6000,
+      "represent_seconds": 76.4,
+      "cluster_nmi": 0.077,
+      "cluster_ari": 0.036,
+      "cluster_purity": 0.344,
+      "language_purity": 0.521,
+      "routing_acc_5fold": 0.398,
+      "routing_f1_5fold": 0.252
+    }
+  ]
+}

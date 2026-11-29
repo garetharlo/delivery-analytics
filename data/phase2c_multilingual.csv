@@ -1,0 +1,10 @@
+method,slice,tickets,represent_seconds,cluster_nmi,cluster_ari,cluster_purity,language_purity,routing_acc_5fold,routing_f1_5fold
+TF-IDF + SVD,english,3000,3.2,0.038,0.018,0.309,,0.385,0.261
+TF-IDF + SVD,german,3000,3.2,0.026,0.015,0.317,,0.341,0.175
+TF-IDF + SVD,mixed_en_de,6000,3.2,0.022,0.015,0.306,0.868,0.358,0.213
+MiniLM-EN,english,3000,53.8,0.092,0.043,0.349,,0.389,0.256
+MiniLM-EN,german,3000,53.8,0.018,0.007,0.302,,0.354,0.19
+MiniLM-EN,mixed_en_de,6000,53.8,0.021,0.012,0.304,0.862,0.381,0.235
+MiniLM-Multilingual,english,3000,76.4,0.087,0.038,0.345,,0.402,0.252
+MiniLM-Multilingual,german,3000,76.4,0.073,0.042,0.348,,0.376,0.215
+MiniLM-Multilingual,mixed_en_de,6000,76.4,0.077,0.036,0.344,0.521,0.398,0.252
