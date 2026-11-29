@@ -18,12 +18,16 @@ Two datasets, one question, answered in numbers: effort per contact driver, the 
 - **99% of contacts are phone**, 0.7% self-service
 - **62% of resolved incidents met SLA** — but only **9% of Critical** and **1% of High**; 46% when reassigned vs 77% when not
 
+![Where the hours go — top 12 categories](charts/pareto_effort_by_category.png)
+
 **Phase 2 — named intents** (250,599 English tickets, 100 issue types)
 
 - Top 10 intents = **11% of volume but 42.6% of effort**
 - Two families — **security (17.7%)** and **refunds (15.7%)** — are **33% of effort from 17% of volume**, and are policy work, not technical
 - Effort split: **automatable 9.6%** (from 31% of tickets), **assisted 65.6%**, **human-only 24.9%**
 - Automating 40 / 60 / 80% of the automatable share removes **4% / 6% / 8%** of total elapsed effort — the automatable intents are the *fast* ones, so the real win there is contact volume, not hours
+
+![Where automation could cut effort](charts/feasibility_split.png)
 
 **Phase 2b — method check** (20,000 of the same tickets)
 
@@ -44,7 +48,7 @@ No employer or client data is used, at any point, in any form.
 
 ```bash
 # run from the repo root
-pip install pandas pyarrow matplotlib scikit-learn
+pip install -r requirements.txt
 
 # phase 1
 curl -L -o uci498.zip "https://archive.ics.uci.edu/static/public/498/incident+management+process+enriched+event+log.zip"
@@ -88,6 +92,10 @@ charts/phase2b_methods.png         # TF-IDF vs embeddings under degraded text
 - **Boilerplate stripping matters.** The synthetic corpus repeats stock phrases; without removing them, clusters form around "Hi team" rather than around the problem being reported.
 - **Validation is flattering and flagged as such.** Text recovers the 100 issue types at NMI 1.0 *because* the generator writes one canonical sentence per type — evidence the pipeline works, not evidence about messy real text.
 
+## Related project
+
+- **[DeskScribe](https://github.com/garetharlo/deskscribe)** — turns monthly service desk exports into formatted Word and PDF service reviews in English or German.
+
 ## Licence
 
-Code MIT. Phase-1 data: CC BY 4.0 (UCI). Phase-2 data: see the Hugging Face dataset card.
+Code [MIT](LICENSE). Phase-1 data: CC BY 4.0 (UCI). Phase-2 data: see the Hugging Face dataset card.

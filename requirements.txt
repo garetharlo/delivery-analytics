@@ -1,0 +1,6 @@
+pandas
+pyarrow
+matplotlib
+scikit-learn
+# Optional, for phase 2b (scripts/03b_embeddings.py):
+# sentence-transformers
